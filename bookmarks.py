@@ -15,7 +15,8 @@ def init():
     """Initialize bookmarks directory."""
     BOOKMARKS_DIR.mkdir(parents=True, exist_ok=True)
     if not BOOKMARKS_FILE.exists():
-        save_bookmarks({"bookmarks": [], "tags": []})
+        with open(BOOKMARKS_FILE, "w") as f:
+            json.dump({"bookmarks": [], "tags": []}, f, indent=2)
 
 def load_bookmarks() -> dict:
     """Load bookmarks from file."""
@@ -25,7 +26,7 @@ def load_bookmarks() -> dict:
 
 def save_bookmarks(data: dict):
     """Save bookmarks to file."""
-    init()
+    BOOKMARKS_DIR.mkdir(parents=True, exist_ok=True)
     with open(BOOKMARKS_FILE, "w") as f:
         json.dump(data, f, indent=2)
 
